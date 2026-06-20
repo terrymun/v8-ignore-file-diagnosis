@@ -3,6 +3,24 @@
 > [!IMPORTANT]
 > AI use disclaimer: this reproduction is created with Claude Code after using it to diagnose an actual issue with the `/* v8 ignore file -- @preserve */` comment on another monorepo I have been working on.
 
+## TL;DR
+
+To reproduce the error, run `npm test` and check the generated coverage file:
+
+- `broken.ts`, even with `/* v8 ignore file -- @preserve */` comment at the top, is still included in code coverage reports. Claude Code has narrowed this down to the use of type imports and how its ordering relative to the ignore comment is breaking things.
+- `works.ts` is correctly ignored, because it has no type imports.
+
+```text
+-----------|---------|----------|---------|---------|-------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------|---------|----------|---------|---------|-------------------
+All files  |     100 |       50 |     100 |     100 |                   
+ broken.ts |     100 |       50 |     100 |     100 | 7                 
+ types.ts  |       0 |        0 |       0 |       0 |                   
+ value.ts  |     100 |      100 |     100 |     100 |                   
+-----------|---------|----------|---------|---------|-------------------
+```
+
 ## Summary
 
 After upgrading to Vite 8, the file-level coverage directive `/* v8 ignore file -- @preserve */` stops working for any
