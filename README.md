@@ -1,5 +1,8 @@
 # `/* v8 ignore file */` is ignored when the directive sits above a type-only import
 
+> [!IMPORTANT]
+> AI use disclaimer: this reproduction is created with Claude Code after using it to diagnose an actual issue with the `/* v8 ignore file -- @preserve */` comment on another monorepo I have been working on.
+
 ## Summary
 
 After upgrading to Vite 8, the file-level coverage directive `/* v8 ignore file -- @preserve */` stops working for any
